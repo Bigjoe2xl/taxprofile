@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+    <script>
+        
+        function checkTax() {
+        const monthlyEarn = document.getElementById("monthearn").value;
+
+        if (!monthlyEarn || monthlyEarn <= 0) {
+            alert("Please enter a valid monthly income");
+            return;
+            }
+
+            const annualIncome = monthlyEarn * 12;
+            let taxRate = 0;
+
+            if (annualIncome <= 800000) {
+                taxRate = 0;
+            } else if (annualIncome <= 3000000) {
+                taxRate = 0.15;
+            } else if (annualIncome <= 12000000) {
+                taxRate = 0.18;
+            } else if (annualIncome <= 25000000) {
+                taxRate = 0.21;
+            } else if (annualIncome <= 50000000) {
+                taxRate = 0.23;
+            } else {
+                taxRate = 0.25;
+            }
+
+        const payableTax = annualIncome * taxRate;
+
+        const resultBox = document.getElementById("taxResult");
+        resultBox.innerHTML = `
+        <strong>Annual Income:</strong> ₦${annualIncome.toLocaleString()}<br>
+        <strong>Tax Rate:</strong> ${(taxRate * 100)}%<br>
+        <strong>Payable Tax:</strong> ₦${payableTax.toLocaleString()}
+        `;
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const btn = document.getElementById('button');
+            if (btn) btn.addEventListener('click', checkTax);
+            });
+        
+        // Clear input and reset result box to default
+        function clearForm() {
+            const input = document.getElementById('monthearn');
+            if (input) input.value = '';
+            const resultBox = document.getElementById('taxResult');
+            if (resultBox) {
+                resultBox.innerHTML = '<span class="result-text">Tax Profile will appear here</span>';
+                resultBox.className = 'tax-result';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const resetBtn = document.getElementById('resetButton');
+            if (resetBtn) resetBtn.addEventListener('click', clearForm);
+        });
+        
+   
+    </script>
+
+<style>
+        body{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 50px;
+            background-color: rgb(211, 211, 211);
+        }
+        .input-group {
+          
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: 16px;
+            position: relative;
+            height: auto;
+            width: 800px;
+            background-color: rgb(236, 236, 236);
+            
+        }
+
+        @media (max-width: 450px) {
+            .input-group {
+                grid-template-columns: 1fr;
+         }}
+
+        .monthearn{
+            display: block;
+            padding: 16px;
+            margin-bottom: 10px;
+            margin-top: 6px;
+            width: 350px;
+            font-size: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+
+        }
+
+        .button-style {
+            display: block;
+        }
+        .monthearn::placeholder {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 20px;
+        }
+        .tax-message {
+            font-size: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+
+        }
+        .type-here{
+            padding-left: 30px;
+            padding-right: 20px;
+            padding-top: 30px;
+            height: auto;
+        }
+        .button-style {
+            padding: 24px 20px ;
+            width: 100%;
+            background-color: green;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.5s;
+        }
+        .button-style:hover{
+            background-color: lime;
+        }
+        .heading {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 24px;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            line-height: 28px;
+        }
+        .sub-text {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            margin-top: 0;
+            margin-bottom: 30px;
+
+        }
+        .oloyede {
+            width: 100%;
+            
+            
+        }
+
+        .image-box {
+        width: 100%;
+        background-image: url("https://businessamlive.com/wp-content/uploads/2025/10/Taiwo-Oyedele.jpeg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        }
+            
+
+        .insta-logo {
+            width: 120px;
+            position: absolute;
+            left: px;
+            bottom: 5px;
+        }
+        .label-style {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: gray;
+           
+        }
+        .tax-result {
+        margin-top: 16px;
+        margin-bottom: 16px;
+        padding: 14px;
+        border-radius: 10px;
+        background: #f7f7f7;
+        font-size: 15px;
+        line-height: 1.6;
+        }
+        .tax-result strong {
+        font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .tax-result .amount {
+        font-size: 18px;
+        font-weight: 700;
+        font-family: Arial, Helvetica, sans-serif;
+        }
+        .result-text {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            color: gray;
+        }
+        .resetButton {
+            position: absolute;
+            top: 198px;
+            right: 28px;
+            padding: 10px;
+            border: 1px solid lightgray;
+            color: rgb(50, 50, 50);
+            border-radius: 4px;
+            
+        }
+        .type-here {
+            position: relative;
+        }
+</style>
+
+<body>
+
+     <div class="input-group" id="inputgroup">
+
+             <div class="type-here">
+                <h1 class="heading">Know your 2026 tax <br>before it hits your pocket.</h1>
+                <p class="sub-text">Type income without comma(,) it works!</p>
+
+                <label class="label-style" for="monthearn">Enter Monthly Income</label>
+                <input class="monthearn" type="text" id="monthearn" placeholder="NGN0.0">
+                 <button class="button-style" id="button">Check Tax Profile</button>
+
+                 <div id="taxResult" class="tax-result">
+                    <span class="result-text">Tax Profile will appear here</span>
+                </div>
+                <button id="resetButton" class="resetButton">Reset</button>
+            </div>
+
+
+            <div class="image-box" style="background-color: antiquewhite;">
+                
+            </div>
+    </div>
+    
+</body>
+</html>
